@@ -1,0 +1,263 @@
+/* ============================================================
+   Login Page Styles
+   Smart Tasks Tracker — Auth
+   ============================================================ */
+
+/* ---- Design Tokens ---------------------------------------- */
+:root {
+  --clr-bg-1:        #020817;
+  --clr-bg-2:        #0a1628;
+  --clr-bg-3:        #061020;
+
+  --clr-accent-1:    #06b6d4;   /* cyan-500  */
+  --clr-accent-2:    #0ea5e9;   /* sky-500   */
+  --clr-accent-glow: rgba(6, 182, 212, 0.35);
+
+  --clr-card-bg:     rgba(255, 255, 255, 0.04);
+  --clr-card-border: rgba(6, 182, 212, 0.18);
+
+  --clr-input-bg:    rgba(255, 255, 255, 0.05);
+  --clr-input-bd:    rgba(255, 255, 255, 0.1);
+  --clr-input-focus-bd: rgba(6, 182, 212, 0.65);
+  --clr-input-focus-ring: rgba(6, 182, 212, 0.2);
+
+  --clr-text-primary: #f0f9ff;
+  --clr-text-muted:   rgba(186, 230, 253, 0.55);
+  --clr-text-dim:     rgba(186, 230, 253, 0.35);
+
+  --clr-link:        #38bdf8;
+  --clr-link-hover:  #7dd3fc;
+
+  --radius-card: 22px;
+  --radius-input: 12px;
+  --radius-btn:   13px;
+}
+
+/* ---- Wrapper ---------------------------------------------- */
+.login-wrapper {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(6, 182, 212, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 60%),
+    linear-gradient(160deg, var(--clr-bg-1) 0%, var(--clr-bg-2) 50%, var(--clr-bg-3) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  padding: 1.5rem;
+}
+
+/* ---- Card ------------------------------------------------- */
+.login-card {
+  background: var(--clr-card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--clr-card-border);
+  border-radius: var(--radius-card);
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow:
+    0 0 0 1px rgba(6, 182, 212, 0.06),
+    0 30px 70px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(6, 182, 212, 0.06);
+  animation: fadeSlideUp 0.55s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ---- Logo ------------------------------------------------- */
+.login-logo {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.6rem;
+  box-shadow:
+    0 0 0 6px rgba(6, 182, 212, 0.1),
+    0 10px 28px rgba(6, 182, 212, 0.4);
+}
+
+.login-logo svg {
+  width: 28px;
+  height: 28px;
+  fill: #fff;
+}
+
+/* ---- Headings --------------------------------------------- */
+.login-title {
+  color: var(--clr-text-primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.6px;
+  background: linear-gradient(135deg, #f0f9ff 30%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.login-subtitle {
+  color: var(--clr-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* ---- Labels ----------------------------------------------- */
+.form-label-custom {
+  color: rgba(186, 230, 253, 0.8);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  display: block;
+}
+
+/* ---- Input Group ------------------------------------------ */
+.input-group-custom {
+  position: relative;
+  margin-bottom: 1.3rem;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(6, 182, 212, 0.5);
+  pointer-events: none;
+  z-index: 5;
+  transition: color 0.2s;
+}
+
+.input-group-custom:focus-within .input-icon {
+  color: var(--clr-accent-1);
+}
+
+/* ---- Input Field ------------------------------------------ */
+.form-control-custom {
+  width: 100%;
+  background: var(--clr-input-bg) !important;
+  border: 1px solid var(--clr-input-bd) !important;
+  border-radius: var(--radius-input) !important;
+  color: var(--clr-text-primary) !important;
+  padding: 0.78rem 1rem 0.78rem 2.65rem !important;
+  font-size: 0.95rem !important;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  outline: none;
+}
+
+.form-control-custom::placeholder {
+  color: rgba(186, 230, 253, 0.25) !important;
+}
+
+.form-control-custom:focus {
+  background: rgba(6, 182, 212, 0.07) !important;
+  border-color: var(--clr-input-focus-bd) !important;
+  box-shadow: 0 0 0 3px var(--clr-input-focus-ring) !important;
+}
+
+/* ---- Toggle Password -------------------------------------- */
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(186, 230, 253, 0.35);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s;
+  z-index: 5;
+}
+
+.toggle-password:hover {
+  color: var(--clr-accent-1);
+}
+
+/* ---- Options Row ------------------------------------------ */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.remember-label {
+  color: var(--clr-text-muted);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-label input[type="checkbox"] {
+  accent-color: var(--clr-accent-1);
+  width: 15px;
+  height: 15px;
+}
+
+.forgot-link {
+  color: var(--clr-link);
+  font-size: 0.85rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: var(--clr-link-hover);
+  text-decoration: underline;
+}
+
+/* ---- Submit Button ---------------------------------------- */
+.btn-login {
+  width: 100%;
+  padding: 0.82rem;
+  background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+  border: none;
+  border-radius: var(--radius-btn);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  box-shadow:
+    0 8px 24px rgba(6, 182, 212, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-login::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(6, 182, 212, 0.55);
+  filter: brightness(1.06);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 14px rgba(6, 182, 212, 0.35);
+}
