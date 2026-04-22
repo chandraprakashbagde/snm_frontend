@@ -13,11 +13,11 @@ const instance = axios.create({
 instance.interceptors.response.use(
   (response) => {
     const method = response.config.method;
-    if(response.data){
+    if (response.data) {
       let data = response.data;
-      if(data.status !== undefined && data.status === false){
+      if (data.status !== undefined && data.status === false) {
         Toast("error", data.message);
-      }else if(data.status !== undefined && data.status === true && data.message !== undefined && data.message !== ""){
+      } else if (data.status !== undefined && data.status === true && data.message !== undefined && data.message !== "") {
         Toast("success", data.message);
       }
     }
@@ -28,13 +28,13 @@ instance.interceptors.response.use(
     }
 
     // Otherwise return normal data
-    
+
     return response.data;
   },
   (error) => {
     if (error.message === "Network Error" || error.code === "ERR_NETWORK") {
-      Toast("error", "Network Error: Please check API endpoint or your internet connection.");
-    } 
+      Toast("error", "Please check API endpoint or your internet connection.");
+    }
     return Promise.reject(error);
   }
 );
