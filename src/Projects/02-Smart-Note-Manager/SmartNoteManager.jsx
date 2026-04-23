@@ -3,6 +3,7 @@ import NotesTable from './Components/NotesTable';
 import Header from './Components/Header';
 import StatCards from './Components/StatCards';
 import SaveUpdateNote from './Components/SaveUpdateNote';
+import Pagination from './Components/Pagination';
 
 import axios from "../../Utils/axios.js"
 import Swal from 'sweetalert2';
@@ -18,11 +19,18 @@ const SmartNoteManager = () => {
     // Dummy data to demonstrate the table design
     const [notes, setNotes] = useState([]);
 
+    const [paginationState, setPaginationState] = useState({ currentPage: 1, limit: 10 });
+    const [counts, setCounts] = useState({ totalPages: 0, total: 0 })
+
     useEffect(() => {
-        axios.get("/snm/fetch_notes").then(resp => {
-            setNotes(resp)
+        axios.get(`/snm/fetch_notes?limit=${paginationState.limit}&offset=${paginationState.limit * (paginationState.currentPage - 1)}`).then(resp => {
+            setNotes(resp.data)
+            setCounts({
+                total: resp.pagination.total,
+                totalPages: resp.pagination.totalPages
+            })
         })
-    }, [])
+    }, [paginationState])
 
     const onSaveUpdate = (data) => {
         if (popupState.mode === 'save') {
@@ -35,7 +43,6 @@ const SmartNoteManager = () => {
         }
         else {
             axios.put("/snm/update_note", { ...data, id: popupState.selectedNote.id }).then((resp) => {
-                console.log("respresp", resp)
                 if (resp.status) {
                     setNotes(prev => {
                         const index = prev.findIndex(n => n.id == popupState.selectedNote.id)
@@ -49,6 +56,7 @@ const SmartNoteManager = () => {
     }
 
     const handleDeleteNote = (note) => {
+        console.log("note", note)
         Swal.fire({
             title: 'Are you sure?',
             text: "You won't be able to revert this!",
@@ -118,7 +126,13 @@ const SmartNoteManager = () => {
                         isOpen: true,
                         selectedNote: notes,
                         mode: "edit"
-                    })} onDelete={handleDeleteNote} />
+                    })} onDelete={handleDeleteNote}
+                    />
+                    <Pagination
+                        currentPage={paginationState?.currentPage}
+                        totalPages={counts?.totalPages}
+                        onPageChange={page => setPaginationState(prev => ({ ...prev, currentPage: page }))}
+                    />
                 </div>
             </main>
 
