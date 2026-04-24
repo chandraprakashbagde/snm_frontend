@@ -22,7 +22,7 @@ const SmartNoteManager = () => {
     const [paginationState, setPaginationState] = useState({ currentPage: 1, limit: 10 });
     const [counts, setCounts] = useState({ totalPages: 0, total: 0 })
 
-    useEffect(() => {
+    const fetNotes = async () => {
         axios.get(`/snm/fetch_notes?limit=${paginationState.limit}&offset=${paginationState.limit * (paginationState.currentPage - 1)}`).then(resp => {
             setNotes(resp.data)
             setCounts({
@@ -30,13 +30,17 @@ const SmartNoteManager = () => {
                 totalPages: resp.pagination.totalPages
             })
         })
+    }
+
+    useEffect(() => {
+        fetNotes()
     }, [paginationState])
 
     const onSaveUpdate = (data) => {
         if (popupState.mode === 'save') {
             axios.post("/snm/create_note", data).then((resp) => {
                 if (resp.status) {
-                    setNotes(prev => [data, ...prev]);
+                    fetNotes()
                     setPopupState(prev => ({ ...prev, isOpen: false }));
                 }
             })
@@ -69,7 +73,7 @@ const SmartNoteManager = () => {
             if (result.isConfirmed) {
                 axios.delete("/snm/delete_note/" + note.id).then((resp) => {
                     if (resp.status) {
-                        setNotes(prev => prev.filter(n => n.id !== note.id));
+                        fetNotes()
                         Swal.fire(
                             'Deleted!',
                             'Your note has been deleted.',
