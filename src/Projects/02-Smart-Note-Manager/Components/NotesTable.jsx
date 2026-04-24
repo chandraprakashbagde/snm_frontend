@@ -11,15 +11,15 @@ const NotesTable = ({ notes = [], onEdit = () => {}, onDelete = () => {} }) => {
 
   return (
     <div className="w-full mt-8 rounded-2xl shadow-sm border border-gray-200/60 bg-white overflow-hidden transition-all hover:shadow-md">
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-gray-50/80 border-b border-gray-200/80">
-              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs">Title</th>
-              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs">Description</th>
-              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs">Category</th>
-              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs">Priority</th>
-              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs text-right">Actions</th>
+      <div className="overflow-auto max-h-[calc(100vh-380px)] scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent">
+        <table className="w-full text-left border-collapse relative">
+          <thead className="sticky top-0 z-20 bg-gray-50 shadow-sm">
+            <tr className="border-b border-gray-200/80">
+              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs bg-gray-50">Title</th>
+              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs bg-gray-50">Description</th>
+              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs bg-gray-50">Category</th>
+              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs bg-gray-50">Priority</th>
+              <th className="px-6 py-5 font-semibold text-gray-500 uppercase tracking-widest text-xs text-right bg-gray-50">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100/80 text-sm">
